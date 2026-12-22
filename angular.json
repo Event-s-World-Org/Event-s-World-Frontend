@@ -7,7 +7,7 @@
   },
   "newProjectRoot": "projects",
   "projects": {
-    "EventsWorld": {
+    "Reunearme": {
       "projectType": "application",
       "schematics": {},
       "root": "",
@@ -64,10 +64,10 @@
           "builder": "@angular/build:dev-server",
           "configurations": {
             "production": {
-              "buildTarget": "EventsWorld:build:production"
+              "buildTarget": "Reunearme:build:production"
             },
             "development": {
-              "buildTarget": "EventsWorld:build:development"
+              "buildTarget": "Reunearme:build:development"
             }
           },
           "defaultConfiguration": "development"

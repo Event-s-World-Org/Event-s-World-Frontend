@@ -1,5 +1,5 @@
 {
-  "name": "events-world",
+  "name": "reunearme",
   "version": "0.0.0",
   "scripts": {
     "ng": "ng",
@@ -10,7 +10,7 @@
     "lint": "eslint src/ e2e/ playwright.config.ts",
     "api:generate": "orval",
     "api:check": "orval && git add --intent-to-add -- src/app/core/api/generated && git diff --exit-code -- src/app/core/api/generated",
-    "serve:ssr:EventsWorld": "node dist/EventsWorld/server/server.mjs",
+    "serve:ssr:Reunearme": "node dist/Reunearme/server/server.mjs",
     "e2e": "playwright test"
   },
   "prettier": {

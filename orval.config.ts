@@ -1,7 +1,7 @@
 import { defineConfig } from 'orval';
 
 export default defineConfig({
-  eventsWorld: {
+  reunearme: {
     input: './src/app/core/api/openapi.json',
     output: {
       mode: 'split',

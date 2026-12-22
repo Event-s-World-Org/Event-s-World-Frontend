@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { ToastOutlet } from './shared/ui/toast/toast-outlet';
 
@@ -9,6 +9,4 @@ import { ToastOutlet } from './shared/ui/toast/toast-outlet';
   styleUrl: './app.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class App {
-  protected readonly title = signal("Event's World");
-}
+export class App {}
