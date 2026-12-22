@@ -1,2 +1,2 @@
-// Title, meta and Open Graph SEO service for SSR pages
-export {};
+// Page title (document title and shell headings); meta and Open Graph come with the SSR pages.
+export * from './page-title';
