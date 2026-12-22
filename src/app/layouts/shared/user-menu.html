@@ -1,0 +1,31 @@
+<button
+  type="button"
+  class="flex size-11 items-center justify-center rounded-pill"
+  data-user-menu
+  [appMenuTrigger]="accountMenu"
+  [attr.aria-label]="triggerLabel()"
+>
+  <app-avatar [name]="account.displayName()" size="sm" />
+</button>
+
+<ng-template #accountMenu>
+  <div appMenu class="w-64 max-w-[calc(100vw-32px)]">
+    <div class="px-3 py-2">
+      <p class="truncate font-semibold">{{ account.displayName() }}</p>
+      @if (account.email()) {
+        <p class="truncate text-secondary text-muted">{{ account.email() }}</p>
+      }
+    </div>
+    <hr class="my-1 border-glass-border" />
+    @for (link of links(); track link.id) {
+      <a appMenuItem [routerLink]="link.link" [attr.data-nav]="link.id">
+        <svg [lucideIcon]="link.icon" aria-hidden="true"></svg>
+        <span class="truncate">{{ link.label }}</span>
+      </a>
+    }
+    <button appMenuItem data-sign-out (triggered)="signOut()">
+      <svg lucideLogOut aria-hidden="true"></svg>
+      <span i18n="@@account.signOut">Cerrar sesión</span>
+    </button>
+  </div>
+</ng-template>

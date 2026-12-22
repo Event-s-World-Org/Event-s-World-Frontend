@@ -1,0 +1,36 @@
+<div class="flex h-full flex-col gap-6 px-3 py-5">
+  <div class="px-3">
+    <a [routerLink]="homeLink()" class="block truncate text-subtitle font-bold text-text">{{
+      appName
+    }}</a>
+    <p class="mt-2 text-meta font-semibold tracking-wide text-muted uppercase" data-role-label>
+      {{ roleLabel() }}
+    </p>
+  </div>
+
+  <nav class="min-h-0 flex-1 overflow-y-auto" [attr.aria-label]="navLabel()">
+    <app-nav-list [items]="items()" />
+  </nav>
+
+  <div class="flex items-center gap-1 px-1 text-secondary">
+    <a
+      class="footer-action"
+      routerLink="/panel/perfil"
+      routerLinkActive="footer-action-active"
+      ariaCurrentWhenActive="page"
+      data-nav="profile"
+      i18n="@@nav.profileShort"
+      >Perfil</a
+    >
+    <span aria-hidden="true" class="text-muted">·</span>
+    <button
+      type="button"
+      class="footer-action"
+      data-sign-out
+      i18n="@@account.signOut"
+      (click)="signOut()"
+    >
+      Cerrar sesión
+    </button>
+  </div>
+</div>

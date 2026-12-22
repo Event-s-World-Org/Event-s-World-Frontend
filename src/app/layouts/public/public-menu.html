@@ -1,0 +1,54 @@
+<app-drawer-layout [title]="appName" [titleId]="titleId">
+  <div class="flex min-h-full flex-col gap-4">
+    @if (account.isSignedIn()) {
+      <div class="flex items-center gap-3 px-1" data-menu-user>
+        <app-avatar [name]="account.displayName()" />
+        <div class="min-w-0">
+          <p class="truncate font-semibold">{{ account.displayName() }}</p>
+          @if (account.email()) {
+            <p class="truncate text-secondary text-muted">{{ account.email() }}</p>
+          }
+        </div>
+      </div>
+    }
+
+    <nav aria-label="Menú" i18n-aria-label="@@nav.menuLabel">
+      <app-nav-list [items]="links().main" (navigate)="close()" />
+    </nav>
+
+    <hr class="border-glass-border" />
+
+    <nav aria-label="Legal" i18n-aria-label="@@nav.legalLabel">
+      <app-nav-list [items]="links().legal" (navigate)="close()" />
+    </nav>
+
+    <app-theme-toggle variant="switch" />
+
+    <div class="mt-auto flex flex-col gap-2 pt-4">
+      @if (account.isSignedIn()) {
+        <button app-button type="button" data-sign-out (click)="signOut()">
+          <svg lucideLogOut aria-hidden="true"></svg>
+          <span i18n="@@account.signOut">Cerrar sesión</span>
+        </button>
+      } @else {
+        <a
+          app-button
+          routerLink="/login"
+          data-nav="sign-in"
+          i18n="@@account.signIn"
+          (click)="close()"
+          >Ingresar</a
+        >
+        <a
+          app-button
+          variant="primary"
+          routerLink="/registro"
+          data-nav="sign-up"
+          i18n="@@account.signUp"
+          (click)="close()"
+          >Crear cuenta</a
+        >
+      }
+    </div>
+  </div>
+</app-drawer-layout>

@@ -1,0 +1,22 @@
+<header class="bar glass sticky top-0 z-30">
+  <div class="flex min-h-16 flex-wrap items-center gap-x-2 px-2 lg:px-6">
+    <ng-content />
+    <h1
+      class="min-w-0 flex-1 truncate px-2 py-3 text-subtitle font-semibold lg:px-0"
+      data-page-title
+    >
+      {{ pageTitle() }}
+    </h1>
+    @if (actions(); as template) {
+      <!-- Rendered once: next to the title from md up, in its own row below on small screens. -->
+      <div
+        class="order-last flex w-full min-w-0 items-center gap-2 px-2 pb-3 md:order-none md:w-auto md:px-0 md:pb-0"
+        data-shell-actions
+      >
+        <ng-container [ngTemplateOutlet]="template" />
+      </div>
+    }
+    <app-theme-toggle />
+    <app-user-menu [links]="accountLinks()" />
+  </div>
+</header>

@@ -1,0 +1,49 @@
+<div class="flex flex-wrap items-end gap-x-3 gap-y-2">
+  <div class="flex min-w-0 flex-col gap-1">
+    <span
+      class="text-secondary font-semibold text-muted"
+      id="event-selector-label"
+      i18n="@@eventSelector.label"
+      >Evento</span
+    >
+    <button
+      type="button"
+      class="trigger glass"
+      aria-labelledby="event-selector-label event-selector-value"
+      data-event-selector
+      [appMenuTrigger]="eventMenu"
+    >
+      <span id="event-selector-value" class="min-w-0 flex-1 truncate text-left font-semibold">{{
+        label()
+      }}</span>
+      <svg lucideChevronDown class="shrink-0" aria-hidden="true"></svg>
+    </button>
+  </div>
+  @if (current(); as event) {
+    <app-status-badge class="mb-2" [status]="event.status" />
+  }
+</div>
+
+<ng-template #eventMenu>
+  <div appMenu class="w-80 max-w-[calc(100vw-32px)]">
+    @for (event of events.events(); track event.id) {
+      <button
+        appMenuItem
+        [attr.aria-current]="event.id === eventId() ? 'true' : null"
+        (triggered)="select(event.id)"
+      >
+        <span class="min-w-0 flex-1 truncate">{{ event.title }}</span>
+        @if (event.id === eventId()) {
+          <svg lucideCheck class="shrink-0 text-primary" aria-hidden="true"></svg>
+        }
+      </button>
+    }
+    @if (events.events().length > 0) {
+      <hr class="my-1 border-glass-border" />
+    }
+    <a appMenuItem routerLink="/panel/eventos" data-nav="all-events">
+      <svg lucideCalendarDays aria-hidden="true"></svg>
+      <span i18n="@@eventSelector.allEvents">Ver todos mis eventos</span>
+    </a>
+  </div>
+</ng-template>

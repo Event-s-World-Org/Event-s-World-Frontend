@@ -1,0 +1,40 @@
+:host {
+  display: block;
+}
+
+.nav-item {
+  display: flex;
+  min-height: 2.75rem;
+  align-items: center;
+  gap: 0.75rem;
+  border-radius: var(--radius-md, 12px);
+  padding: 0 0.75rem;
+  font-weight: 600;
+  color: var(--ew-text);
+  transition:
+    background-color 150ms,
+    color 150ms;
+}
+
+a.nav-item:hover {
+  background: var(--ew-surface-2);
+}
+
+/* Current page: primary at 14 % with a 3 px bar (design-system.md §9). */
+.nav-item-active {
+  background: color-mix(in srgb, var(--ew-primary) 14%, transparent);
+  box-shadow: inset 3px 0 0 var(--ew-primary);
+  color: var(--ew-primary);
+}
+
+.nav-item-off {
+  cursor: not-allowed;
+  color: var(--ew-muted);
+  opacity: 0.75;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-item {
+    transition: none;
+  }
+}

@@ -1,0 +1,51 @@
+/* Top bar: glass with only its bottom border (design-system.md §9). */
+.bar {
+  border-width: 0 0 1px;
+}
+
+/* Keeps the header from shifting when "Ingresar" or the avatar appears after hydration. */
+.account-slot {
+  min-width: 5.5rem;
+}
+
+.header-link {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  white-space: nowrap;
+  border-radius: var(--radius-md, 12px);
+  padding: 0 0.75rem;
+  font-weight: 600;
+  color: var(--ew-text);
+  transition:
+    background-color 150ms,
+    color 150ms;
+}
+
+.header-link:hover {
+  background: var(--ew-surface-2);
+}
+
+.header-link-active {
+  color: var(--ew-primary);
+  background: color-mix(in srgb, var(--ew-primary) 14%, transparent);
+}
+
+.footer-link {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  color: var(--ew-muted);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.footer-link:hover {
+  color: var(--ew-text);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .header-link {
+    transition: none;
+  }
+}

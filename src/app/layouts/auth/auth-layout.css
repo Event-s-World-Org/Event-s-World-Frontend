@@ -1,0 +1,7 @@
+/* On mobile the card spans the screen: no side borders, only top and bottom. */
+@media (width < 40rem) {
+  .card {
+    border-left-width: 0;
+    border-right-width: 0;
+  }
+}
