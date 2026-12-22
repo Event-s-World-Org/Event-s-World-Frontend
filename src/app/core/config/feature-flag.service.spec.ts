@@ -14,7 +14,7 @@ describe('FeatureFlagService', () => {
     const flags = TestBed.inject(FeatureFlagService);
 
     expect(flags.isEnabled('teamSplitter')).toBe(false);
-    expect(flags.isEnabled('paymentReview')).toBe(true);
+    expect(flags.isEnabled('refunds')).toBe(false);
   });
 
   it('follows config.json without a rebuild', async () => {
@@ -22,7 +22,7 @@ describe('FeatureFlagService', () => {
       'fetch',
       vi.fn().mockResolvedValue({
         ok: true,
-        json: async () => ({ features: { teamSplitter: true, paymentReview: false } }),
+        json: async () => ({ features: { teamSplitter: true, checkIn: false } }),
       }),
     );
     const flags = TestBed.inject(FeatureFlagService);
@@ -30,7 +30,7 @@ describe('FeatureFlagService', () => {
     await TestBed.inject(ConfigService).loadConfig();
 
     expect(flags.isEnabled('teamSplitter')).toBe(true);
-    expect(flags.isEnabled('paymentReview')).toBe(false);
+    expect(flags.isEnabled('checkIn')).toBe(false);
     expect(flags.isEnabled('refunds')).toBe(false);
   });
 });

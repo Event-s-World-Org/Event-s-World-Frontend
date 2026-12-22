@@ -1,0 +1,16 @@
+<app-drawer-layout [title]="data.title" [titleId]="titleId">
+  <div class="flex min-h-full flex-col gap-4">
+    <nav [attr.aria-label]="data.navLabel">
+      <app-nav-list [items]="data.items()" (navigate)="close()" />
+    </nav>
+
+    <app-theme-toggle variant="switch" />
+
+    <div class="mt-auto pt-4">
+      <button app-button type="button" class="w-full" data-sign-out (click)="signOut()">
+        <svg lucideLogOut aria-hidden="true"></svg>
+        <span i18n="@@account.signOut">Cerrar sesión</span>
+      </button>
+    </div>
+  </div>
+</app-drawer-layout>

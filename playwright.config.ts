@@ -26,7 +26,7 @@ export default defineConfig({
     { name: 'desktop', use: { ...devices['Desktop Chrome'] } },
   ],
   webServer: {
-    command: isCI ? 'npm run serve:ssr:EventsWorld' : 'npm start',
+    command: isCI ? 'npm run serve:ssr:Reunearme' : 'npm start',
     url: `http://localhost:${PORT}`,
     env: { PORT: String(PORT) },
     reuseExistingServer: !isCI,

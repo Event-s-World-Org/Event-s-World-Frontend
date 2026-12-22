@@ -1,0 +1,33 @@
+<app-skip-link />
+
+<aside class="sidebar glass fixed inset-y-0 left-0 z-20 hidden w-60 lg:block">
+  <app-shell-sidebar
+    [roleLabel]="roleLabel"
+    [navLabel]="navLabel"
+    [items]="links"
+    homeLink="/admin"
+  />
+</aside>
+
+<div class="flex min-h-dvh flex-col lg:pl-60">
+  <app-shell-topbar [accountLinks]="accountLinks">
+    <button
+      app-button
+      variant="ghost"
+      square
+      type="button"
+      class="text-text lg:hidden"
+      aria-label="Abrir menú"
+      i18n-aria-label="@@layout.openMenu"
+      aria-haspopup="dialog"
+      data-open-menu
+      (click)="openMenu()"
+    >
+      <svg lucideMenu aria-hidden="true"></svg>
+    </button>
+  </app-shell-topbar>
+
+  <main [id]="mainId" tabindex="-1" class="flex-1 px-4 py-6 outline-none lg:px-6 lg:pb-8">
+    <router-outlet />
+  </main>
+</div>

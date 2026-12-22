@@ -1,0 +1,4 @@
+/* Top bar: glass with only its bottom border (design-system.md §9). */
+.bar {
+  border-width: 0 0 1px;
+}

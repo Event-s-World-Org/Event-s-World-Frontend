@@ -1,0 +1,69 @@
+<app-skip-link />
+
+<aside class="sidebar glass fixed inset-y-0 left-0 z-20 hidden w-60 lg:block">
+  <app-shell-sidebar
+    [roleLabel]="roleLabel"
+    [navLabel]="navLabel"
+    [items]="links().sidebar"
+    homeLink="/panel/eventos"
+  />
+</aside>
+
+<div class="flex min-h-dvh flex-col lg:pl-60">
+  <app-shell-topbar [accountLinks]="accountLinks()" />
+
+  <main [id]="mainId" tabindex="-1" class="flex-1 px-4 pt-6 pb-28 outline-none lg:px-6 lg:pb-8">
+    @if (pageEventId(); as eventId) {
+      <app-event-selector class="mb-6" [eventId]="eventId" />
+    }
+    <router-outlet />
+  </main>
+</div>
+
+<!-- Mobile: Dashboard · Pagos · Participantes · Más (design-system.md §9: glass bar, 24 px icons). -->
+<nav class="bottom-bar glass fixed inset-x-0 bottom-0 z-20 lg:hidden" [attr.aria-label]="navLabel">
+  <ul class="grid grid-cols-4">
+    @for (item of bottomBar(); track item.id) {
+      <li class="min-w-0">
+        @if (item.link) {
+          <a
+            class="tab"
+            [routerLink]="item.link"
+            routerLinkActive="tab-active"
+            ariaCurrentWhenActive="page"
+            [routerLinkActiveOptions]="{ exact: !!item.exact }"
+            [attr.data-nav]="item.id"
+          >
+            <svg [lucideIcon]="item.icon" [size]="24" aria-hidden="true"></svg>
+            <span class="tab-label">{{ item.label }}</span>
+          </a>
+        } @else {
+          <span
+            class="tab tab-off"
+            aria-disabled="true"
+            [attr.data-nav]="item.id"
+            [attr.title]="item.hint ?? null"
+          >
+            <svg [lucideIcon]="item.icon" [size]="24" aria-hidden="true"></svg>
+            <span class="tab-label">{{ item.label }}</span>
+            @if (item.hint) {
+              <span class="sr-only">{{ item.hint }}</span>
+            }
+          </span>
+        }
+      </li>
+    }
+    <li class="min-w-0">
+      <button
+        type="button"
+        class="tab w-full"
+        aria-haspopup="dialog"
+        data-nav="more"
+        (click)="openMore()"
+      >
+        <svg lucideEllipsis [size]="24" aria-hidden="true"></svg>
+        <span class="tab-label" i18n="@@shell.more">Más</span>
+      </button>
+    </li>
+  </ul>
+</nav>

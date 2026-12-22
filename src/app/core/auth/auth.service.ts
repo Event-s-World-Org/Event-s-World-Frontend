@@ -22,11 +22,19 @@ export class AuthService {
   readonly user = computed<User | null>(() => this.#session()?.user ?? null);
   readonly isAuthenticated = computed(() => !!this.#session());
 
+  readonly #restoring = signal(false);
+  /**
+   * True in the browser while a stored session is being restored. Headers wait for it before
+   * choosing between "Ingresar" and the avatar, so signed-in users never see "Ingresar" flash.
+   */
+  readonly restoring = this.#restoring.asReadonly();
+
   #initialized: Promise<GoTrueClient | null> | null = null;
 
   constructor() {
     if (this.#isBrowser && this.#hasStoredSession()) {
-      void this.client();
+      this.#restoring.set(true);
+      void this.client().finally(() => this.#restoring.set(false));
     }
   }
 

@@ -6,8 +6,6 @@
     "coAdmin": false,
     "teamSplitter": false,
     "checkIn": false,
-    "refunds": false,
-    "paymentReview": true,
-    "eventSettings": true
+    "refunds": false
   }
 }

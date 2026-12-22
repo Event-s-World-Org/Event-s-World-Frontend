@@ -1,0 +1,20 @@
+<app-skip-link />
+
+<header class="mx-auto flex h-16 w-full max-w-[440px] items-center gap-1 px-2 sm:px-0">
+  <a
+    routerLink="/"
+    class="min-w-0 flex-1 truncate px-2 text-subtitle font-bold text-text sm:px-0"
+    >{{ appName }}</a
+  >
+  <app-theme-toggle />
+</header>
+
+<main
+  [id]="mainId"
+  tabindex="-1"
+  class="flex flex-1 justify-center outline-none sm:items-start sm:px-4 sm:pt-6 sm:pb-12"
+>
+  <div class="card glass w-full px-4 py-6 sm:max-w-[440px] sm:rounded-lg sm:p-8" data-auth-card>
+    <router-outlet />
+  </div>
+</main>

@@ -25,7 +25,7 @@ describe('ConfigService', () => {
 
     it('should load config from /config.json and merge with defaults', async () => {
       const mockConfig = {
-        apiUrl: 'https://api.eventsworld.com',
+        apiUrl: 'https://api.example.com',
         features: {
           coAdmin: true,
         },
@@ -45,7 +45,7 @@ describe('ConfigService', () => {
       const loaded = await service.loadConfig();
 
       expect(fetchMock).toHaveBeenCalledWith('/config.json', expect.any(Object));
-      expect(loaded.apiUrl).toBe('https://api.eventsworld.com');
+      expect(loaded.apiUrl).toBe('https://api.example.com');
       expect(loaded.features.coAdmin).toBe(true);
       expect(loaded.features.teamSplitter).toBe(false); // default retained
       expect(service.isLoaded()).toBe(true);

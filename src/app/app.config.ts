@@ -14,7 +14,7 @@ import {
   withEventReplay,
   withIncrementalHydration,
 } from '@angular/platform-browser';
-import { provideRouter, withComponentInputBinding } from '@angular/router';
+import { TitleStrategy, provideRouter, withComponentInputBinding } from '@angular/router';
 
 import { routes } from './app.routes';
 import {
@@ -24,6 +24,7 @@ import {
   idempotencyInterceptor,
 } from './core/api/interceptors';
 import { ConfigService } from './core/config';
+import { AppTitleStrategy } from './core/seo';
 import { ThemeService } from './core/theme';
 
 registerLocaleData(localeEsBo, 'es-BO');
@@ -45,6 +46,7 @@ export const appConfig: ApplicationConfig = {
       ]),
     ),
     { provide: LOCALE_ID, useValue: 'es-BO' },
+    { provide: TitleStrategy, useClass: AppTitleStrategy },
     provideAppInitializer(async () => {
       inject(ThemeService);
       await inject(ConfigService).loadConfig();

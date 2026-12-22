@@ -4,6 +4,9 @@
  * or the backdrop requires recomputing the worst-case contrast (design-system.md §6).
  */
 @import 'tailwindcss';
+/* Tests are not styling sources: their selectors would become (invalid) utility classes. */
+@source not '../e2e';
+@source not '**/*.spec.ts';
 /* Positioning for CDK overlays (dialogs). Our components provide the look. */
 @import '@angular/cdk/overlay-prebuilt.css';
 

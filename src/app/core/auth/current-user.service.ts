@@ -1,6 +1,6 @@
 import { Injectable, computed, inject, signal } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
-import { EventSWorldAPIService } from '../api/generated/endpoints.service';
+import { ReunearmeAPIService } from '../api/generated/endpoints.service';
 import type { Me } from '../api/generated/models';
 
 /**
@@ -11,7 +11,7 @@ import type { Me } from '../api/generated/models';
   providedIn: 'root',
 })
 export class CurrentUserService {
-  readonly #api = inject(EventSWorldAPIService);
+  readonly #api = inject(ReunearmeAPIService);
   readonly #profile = signal<Me | null>(null);
 
   readonly profile = this.#profile.asReadonly();

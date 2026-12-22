@@ -1,0 +1,18 @@
+:host {
+  display: block;
+}
+
+.trigger {
+  display: flex;
+  width: min(20rem, calc(100vw - 2rem));
+  min-height: 2.75rem;
+  align-items: center;
+  gap: 0.5rem;
+  border-color: var(--ew-control-border);
+  border-radius: var(--radius-sm, 6px);
+  padding: 0 0.75rem;
+  color: var(--ew-text);
+  /* A control on the page: translucent fill without its own blur (design-system.md §7). */
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}

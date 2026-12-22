@@ -1,7 +1,7 @@
 {
   "openapi": "3.1.0",
   "info": {
-    "title": "Event's World API",
+    "title": "Reunearme API",
     "version": "0.1.0-provisional",
     "description": "PROVISIONAL contract written from Docs/architecture/backend.md §4 until the backend publishes /openapi/v1.json (TS-004). Then orval reads that document instead of this file."
   },

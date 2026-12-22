@@ -1,0 +1,31 @@
+@if (variant() === 'icon') {
+  <button
+    app-button
+    variant="ghost"
+    square
+    type="button"
+    class="text-text"
+    data-theme-toggle
+    [attr.aria-label]="label()"
+    [appTooltip]="label()"
+    (click)="toggle()"
+  >
+    <svg lucideMoon class="dark:hidden" aria-hidden="true"></svg>
+    <svg lucideSun class="hidden dark:block" aria-hidden="true"></svg>
+  </button>
+} @else {
+  <button
+    type="button"
+    role="switch"
+    class="flex min-h-11 w-full items-center justify-between gap-3 rounded-sm px-3 text-left font-semibold text-text hover:bg-surface-2 focus-visible:bg-surface-2"
+    data-theme-toggle
+    [attr.aria-checked]="theme.isDark()"
+    (click)="toggle()"
+  >
+    <span class="flex items-center gap-3">
+      <svg lucideMoon aria-hidden="true"></svg>
+      <span i18n="@@theme.darkMode">Modo oscuro</span>
+    </span>
+    <span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
+  </button>
+}

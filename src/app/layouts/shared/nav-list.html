@@ -1,0 +1,39 @@
+<ul class="flex flex-col gap-1">
+  @for (item of items(); track item.id) {
+    <li>
+      @if (item.state === 'soon') {
+        <span class="nav-item nav-item-off" aria-disabled="true" [attr.data-nav]="item.id">
+          <svg [lucideIcon]="item.icon" aria-hidden="true"></svg>
+          <span class="min-w-0 truncate">{{ item.label }}</span>
+          <span class="ml-auto shrink-0 text-meta font-normal" i18n="@@nav.soon">próximamente</span>
+        </span>
+      } @else if (item.state === 'disabled' || !item.link) {
+        <span
+          class="nav-item nav-item-off"
+          aria-disabled="true"
+          [attr.data-nav]="item.id"
+          [attr.title]="item.hint ?? null"
+        >
+          <svg [lucideIcon]="item.icon" aria-hidden="true"></svg>
+          <span class="min-w-0 truncate">{{ item.label }}</span>
+          @if (item.hint) {
+            <span class="sr-only">{{ item.hint }}</span>
+          }
+        </span>
+      } @else {
+        <a
+          class="nav-item"
+          [routerLink]="item.link"
+          routerLinkActive="nav-item-active"
+          ariaCurrentWhenActive="page"
+          [routerLinkActiveOptions]="{ exact: !!item.exact }"
+          [attr.data-nav]="item.id"
+          (click)="navigate.emit()"
+        >
+          <svg [lucideIcon]="item.icon" aria-hidden="true"></svg>
+          <span class="min-w-0 truncate">{{ item.label }}</span>
+        </a>
+      }
+    </li>
+  }
+</ul>

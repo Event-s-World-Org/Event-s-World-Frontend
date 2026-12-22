@@ -4,9 +4,6 @@ export interface FeatureFlags {
   teamSplitter: boolean;
   checkIn: boolean;
   refunds: boolean;
-  /** Organizer menu items the demo hides (Docs demo plan): payment review and event settings. */
-  paymentReview: boolean;
-  eventSettings: boolean;
 }
 
 export type FeatureFlag = keyof FeatureFlags;
@@ -29,7 +26,5 @@ export const DEFAULT_CONFIG: AppConfig = {
     teamSplitter: false,
     checkIn: false,
     refunds: false,
-    paymentReview: true,
-    eventSettings: true,
   },
 };

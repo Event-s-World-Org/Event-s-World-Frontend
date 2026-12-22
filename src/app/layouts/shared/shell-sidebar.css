@@ -1,0 +1,19 @@
+:host {
+  display: block;
+  height: 100%;
+}
+
+.footer-action {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  border-radius: var(--radius-sm, 6px);
+  padding: 0 0.5rem;
+  font-weight: 600;
+  color: var(--ew-muted);
+}
+
+.footer-action:hover,
+.footer-action-active {
+  color: var(--ew-primary);
+}
