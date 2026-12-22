@@ -21,6 +21,7 @@ export * from './skeleton/skeleton';
 export * from './status-badge/status-badge';
 export * from './stepper/stepper';
 export * from './text-field/text-field';
+export * from './theme-toggle/theme-toggle';
 export * from './toast/toast-outlet';
 export * from './toast/toast.service';
 export * from './toggle/toggle';

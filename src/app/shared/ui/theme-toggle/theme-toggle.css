@@ -1,0 +1,43 @@
+:host {
+  display: contents;
+}
+
+/* Track and thumb follow the `dark` class, so they are right from the first paint. */
+.switch-track {
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+  width: 2.75rem;
+  height: 1.5rem;
+  border-radius: 999px;
+  border: 1px solid var(--ew-control-border);
+  background: var(--ew-surface-2);
+  transition: background-color 150ms;
+}
+
+.switch-thumb {
+  position: absolute;
+  top: 0.125rem;
+  left: 0.125rem;
+  width: 1.125rem;
+  height: 1.125rem;
+  border-radius: 999px;
+  background: var(--ew-muted);
+}
+
+:host-context(.dark) .switch-track {
+  background: var(--ew-primary);
+  border-color: var(--ew-primary);
+}
+
+:host-context(.dark) .switch-thumb {
+  left: auto;
+  right: 0.125rem;
+  background: var(--ew-on-primary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .switch-track {
+    transition: none;
+  }
+}
